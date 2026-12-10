@@ -317,13 +317,22 @@ Module
   // Mixer Mode
   readonly property string mixer_prefix: "app.traktor.mixer.channels."
 
-  // Stem controls for mixer mode
-  StemDeckStreams { name: "stems"; channel: module.deckIdx }
-
-  AppProperty { id: stemColorId_1; path: "app.traktor.decks." + module.deckIdx + ".stems.1.color_id" }
-  AppProperty { id: stemColorId_2; path: "app.traktor.decks." + module.deckIdx + ".stems.2.color_id" }
-  AppProperty { id: stemColorId_3; path: "app.traktor.decks." + module.deckIdx + ".stems.3.color_id" }
-  AppProperty { id: stemColorId_4; path: "app.traktor.decks." + module.deckIdx + ".stems.4.color_id" }
+  AppProperty { id: deck1StemColor1; path: "app.traktor.decks.1.stems.1.color_id" }
+  AppProperty { id: deck1StemColor2; path: "app.traktor.decks.1.stems.2.color_id" }
+  AppProperty { id: deck1StemColor3; path: "app.traktor.decks.1.stems.3.color_id" }
+  AppProperty { id: deck1StemColor4; path: "app.traktor.decks.1.stems.4.color_id" }
+  AppProperty { id: deck2StemColor1; path: "app.traktor.decks.2.stems.1.color_id" }
+  AppProperty { id: deck2StemColor2; path: "app.traktor.decks.2.stems.2.color_id" }
+  AppProperty { id: deck2StemColor3; path: "app.traktor.decks.2.stems.3.color_id" }
+  AppProperty { id: deck2StemColor4; path: "app.traktor.decks.2.stems.4.color_id" }
+  AppProperty { id: deck3StemColor1; path: "app.traktor.decks.3.stems.1.color_id" }
+  AppProperty { id: deck3StemColor2; path: "app.traktor.decks.3.stems.2.color_id" }
+  AppProperty { id: deck3StemColor3; path: "app.traktor.decks.3.stems.3.color_id" }
+  AppProperty { id: deck3StemColor4; path: "app.traktor.decks.3.stems.4.color_id" }
+  AppProperty { id: deck4StemColor1; path: "app.traktor.decks.4.stems.1.color_id" }
+  AppProperty { id: deck4StemColor2; path: "app.traktor.decks.4.stems.2.color_id" }
+  AppProperty { id: deck4StemColor3; path: "app.traktor.decks.4.stems.3.color_id" }
+  AppProperty { id: deck4StemColor4; path: "app.traktor.decks.4.stems.4.color_id" }
 
   // Expose shift state to screen for mixer mode display
   MappingPropertyDescriptor { id: mixerShiftActiveProp; path: module.propertiesPath + ".mixer_shift_active"; type: MappingPropertyDescriptor.Boolean; value: module.shift }
@@ -343,17 +352,62 @@ Module
   // --- Mixer Mode: Stem Volume (default) ---
   WiresGroup
   {
-    enabled: module.active && (module.layer == FXSectionLayer.mixer) && !module.shift
+    enabled: module.active && (module.layer == FXSectionLayer.mixer) && !module.shift && (module.deckIdx == 1)
 
-    Wire { from: "softtakeover1.output"; to: ValuePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.1.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
-    Wire { from: "softtakeover2.output"; to: ValuePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.2.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
-    Wire { from: "softtakeover3.output"; to: ValuePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.3.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
-    Wire { from: "softtakeover4.output"; to: ValuePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.4.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover1.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.1.stems.1.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover2.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.1.stems.2.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover3.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.1.stems.3.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover4.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.1.stems.4.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
 
-    Wire { from: "%surface%.buttons.1"; to: TogglePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.1.muted"; color: stemColorId_1.value; invertBrightness: true } }
-    Wire { from: "%surface%.buttons.2"; to: TogglePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.2.muted"; color: stemColorId_2.value; invertBrightness: true } }
-    Wire { from: "%surface%.buttons.3"; to: TogglePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.3.muted"; color: stemColorId_3.value; invertBrightness: true } }
-    Wire { from: "%surface%.buttons.4"; to: TogglePropertyAdapter { path: "app.traktor.decks." + module.deckIdx + ".stems.4.muted"; color: stemColorId_4.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.1"; to: TogglePropertyAdapter { path: "app.traktor.decks.1.stems.1.muted"; color: deck1StemColor1.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.2"; to: TogglePropertyAdapter { path: "app.traktor.decks.1.stems.2.muted"; color: deck1StemColor2.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.3"; to: TogglePropertyAdapter { path: "app.traktor.decks.1.stems.3.muted"; color: deck1StemColor3.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.4"; to: TogglePropertyAdapter { path: "app.traktor.decks.1.stems.4.muted"; color: deck1StemColor4.value; invertBrightness: true } }
+  }
+
+  WiresGroup
+  {
+    enabled: module.active && (module.layer == FXSectionLayer.mixer) && !module.shift && (module.deckIdx == 2)
+
+    Wire { from: "softtakeover1.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.2.stems.1.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover2.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.2.stems.2.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover3.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.2.stems.3.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover4.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.2.stems.4.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+
+    Wire { from: "%surface%.buttons.1"; to: TogglePropertyAdapter { path: "app.traktor.decks.2.stems.1.muted"; color: deck2StemColor1.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.2"; to: TogglePropertyAdapter { path: "app.traktor.decks.2.stems.2.muted"; color: deck2StemColor2.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.3"; to: TogglePropertyAdapter { path: "app.traktor.decks.2.stems.3.muted"; color: deck2StemColor3.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.4"; to: TogglePropertyAdapter { path: "app.traktor.decks.2.stems.4.muted"; color: deck2StemColor4.value; invertBrightness: true } }
+  }
+
+  WiresGroup
+  {
+    enabled: module.active && (module.layer == FXSectionLayer.mixer) && !module.shift && (module.deckIdx == 3)
+
+    Wire { from: "softtakeover1.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.3.stems.1.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover2.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.3.stems.2.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover3.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.3.stems.3.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover4.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.3.stems.4.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+
+    Wire { from: "%surface%.buttons.1"; to: TogglePropertyAdapter { path: "app.traktor.decks.3.stems.1.muted"; color: deck3StemColor1.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.2"; to: TogglePropertyAdapter { path: "app.traktor.decks.3.stems.2.muted"; color: deck3StemColor2.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.3"; to: TogglePropertyAdapter { path: "app.traktor.decks.3.stems.3.muted"; color: deck3StemColor3.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.4"; to: TogglePropertyAdapter { path: "app.traktor.decks.3.stems.4.muted"; color: deck3StemColor4.value; invertBrightness: true } }
+  }
+
+  WiresGroup
+  {
+    enabled: module.active && (module.layer == FXSectionLayer.mixer) && !module.shift && (module.deckIdx == 4)
+
+    Wire { from: "softtakeover1.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.4.stems.1.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover2.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.4.stems.2.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover3.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.4.stems.3.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+    Wire { from: "softtakeover4.output"; to: ValuePropertyAdapter { path: "app.traktor.decks.4.stems.4.volume"; ignoreEvents: PinEvent.WireEnabled | PinEvent.WireDisabled } }
+
+    Wire { from: "%surface%.buttons.1"; to: TogglePropertyAdapter { path: "app.traktor.decks.4.stems.1.muted"; color: deck4StemColor1.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.2"; to: TogglePropertyAdapter { path: "app.traktor.decks.4.stems.2.muted"; color: deck4StemColor2.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.3"; to: TogglePropertyAdapter { path: "app.traktor.decks.4.stems.3.muted"; color: deck4StemColor3.value; invertBrightness: true } }
+    Wire { from: "%surface%.buttons.4"; to: TogglePropertyAdapter { path: "app.traktor.decks.4.stems.4.muted"; color: deck4StemColor4.value; invertBrightness: true } }
   }
 
   // --- Mixer Mode: EQ + Volume (shift held) ---
